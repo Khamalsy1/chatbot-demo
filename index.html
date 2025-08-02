@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chatbot Demo</title>
+  <style>
+    body { background-color: #111; color: #fff; font-family: sans-serif; text-align: center; padding: 2rem; }
+    .chatbox { max-width: 600px; margin: auto; background: #222; border-radius: 10px; padding: 1rem; }
+    .msg { margin: 0.5rem 0; text-align: left; }
+    .user { color: #00d8ff; }
+    .bot { color: #00ff88; }
+    input { width: 100%; padding: 0.6rem; margin-top: 1rem; border-radius: 5px; border: none; }
+  </style>
+</head>
+<body>
+  <h1>🤖 AI Chatbot Demo</h1>
+  <div class="chatbox" id="chatbox">
+    <div class="msg bot">🤖 Hello! I’m your AI assistant. Ask me anything.</div>
+  </div>
+  <input type="text" id="userInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter'){sendMessage()}" />
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const msg = input.value;
+      if (!msg) return;
+      const chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML += `<div class='msg user'>🧑 ${msg}</div>`;
+      input.value = "";
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+      });
+      const data = await res.json();
+      chatbox.innerHTML += `<div class='msg bot'>🤖 ${data.reply}</div>`;
+    }
+  </script>
+</body>
+</html>
